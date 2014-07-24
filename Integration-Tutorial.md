@@ -90,7 +90,8 @@ mPlayerView.setVideoListener(new VPlayerListener() {
     @Override
     public void onMediaSourceLoaded(VPlayerException err, MediaStreamInfo[] streams) {
         if (err != null) {
-            Toast.makeText(VideoActivity.this, "Decode Error - Unable to read the video!", Toast.LENGTH_SHORT).show();
+            Toast.makeText(VideoActivity.this, "Decode Error - Unable to read the video!",
+                Toast.LENGTH_SHORT).show();
         } else {                    
             // Play the video
             mPlayerView.play();
@@ -110,7 +111,8 @@ mPlayerView.setVideoListener(new VPlayerListener() {
     @Override
     public void onMediaSourceLoaded(VPlayerException err, MediaStreamInfo[] streams) {
         if (err != null) {
-            Toast.makeText(VideoActivity.this, "Decode Error - Unable to read the video!", Toast.LENGTH_SHORT).show();
+            Toast.makeText(VideoActivity.this, "Decode Error - Unable to read the video!",
+                 Toast.LENGTH_SHORT).show();
         } else {
             // Get the display dimensions
             Display display = getWindowManager().getDefaultDisplay();
