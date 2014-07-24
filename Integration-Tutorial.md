@@ -101,7 +101,7 @@ mPlayerView.setVideoListener(new VPlayerListener() {
     @Override
     public void onMediaSourceLoaded(VPlayerException err, MediaStreamInfo[] streams) {
         if (err != null) {
-            Toast.makeText(VideoActivity.this, "Decode Error - Unable to read the video!",
+            Toast.makeText(VideoActivity.this, "Unable to read the video!",
                 Toast.LENGTH_SHORT).show();
         } else {                    
             // Play the video
@@ -122,7 +122,7 @@ mPlayerView.setVideoListener(new VPlayerListener() {
     @Override
     public void onMediaSourceLoaded(VPlayerException err, MediaStreamInfo[] streams) {
         if (err != null) {
-            Toast.makeText(VideoActivity.this, "Decode Error - Unable to read the video!",
+            Toast.makeText(VideoActivity.this, "Unable to read the video!",
                  Toast.LENGTH_SHORT).show();
         } else {
             // Get the display dimensions
@@ -133,7 +133,8 @@ mPlayerView.setVideoListener(new VPlayerListener() {
             // Fill the screen with the video with correct aspect ratio
             FrameLayout.LayoutParams params = (FrameLayout.LayoutParams) mPlayerView.getLayoutParams();
             params.height = size.y;
-            params.width = (int) (size.y * mPlayerView.getVideoWidth() * 1.0 / mPlayerView.getVideoHeight());
+            params.width = (int) (size.y * mPlayerView.getVideoWidth() * 1.0 / 
+                mPlayerView.getVideoHeight());
             params.gravity = Gravity.CENTER;
             mPlayerView.setLayoutParams(params);
 
