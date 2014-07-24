@@ -55,7 +55,7 @@ onDestroy()
 
 Because `finish()` runs first, it gives the video player enough time to clean up and for the activity to exit.
 
-### Layouts Example
+### Layout Example
 If you include VPlayerView as a view inside layouts, you can do this:
 
 ```xml
@@ -132,4 +132,26 @@ mPlayerView.setVideoListener(new VPlayerListener() {
     }
 });
 ```
-We get the screen size and resize the view to fit the size of the screen while containing the correct aspect ratio.
+We get the screen size and resize the view to fit the size of the screen while containing the correct aspect ratio. We get the width with `mPlayerView.getVideoWidth()` and height with `mPlayerView.getVideoHeight()`. Note that you can only query the height and width after the video is loaded, querying before will either get 0 or the last video.
+
+### Using VPlayerView Multiple Times
+
+Yes you can reuse the video player without needing to allocate another instance of it. All you need to do is `[stop](https://github.com/matthewn4444/VPlayer_lib/wiki/VPlayer-API#void-stop)` it once you are done and `setDataSource` once you want to play a new video. Calling `[finish](https://github.com/matthewn4444/VPlayer_lib/wiki/VPlayer-API#void-finish)` will stop the video from working and should be used only when you know the video won't be used anymore (like exiting the activity).
+
+```java
+mPlayerView.setDataSource("/path/to/video.mp4");
+mPlayerView.play();
+
+// Later...
+
+mPlayerView.stop();     // Finished with the video for now
+
+// Later... Needs to play another video
+mPlayerView.setDataSource("/path/to/video2.mp4");
+mPlayerView.play();
+```
+
+### Subtitles
+
+To play with subtitles you can use `[setDataSource](https://github.com/matthewn4444/VPlayer_lib/wiki/VPlayer-API#void-setdatasourcestring-path-string-fontpath)` to specify the file and the font file path. If the font does not exist, it will not play anything. Because `setDataPath` chooses the first stream if not specified, you may want to get the information after from `[onMediaSourceLoaded](https://github.com/matthewn4444/VPlayer_lib/wiki/VPlayer-API#public-void-onmediasourceloadedvplayerexception-err-mediastreaminfo-streams)` and set the source again with the correct subtitle stream index.
+
