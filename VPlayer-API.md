@@ -1,6 +1,6 @@
 # Contains
 
-- [VPlayerView](#vplayerview)
+- **[VPlayerView](#vplayerview)**
     - Static Constants
         - [UNKNOWN_STREAM](#public-static-final-int-unknown_stream)
         - [NO_STREAM](#public-static-final-int-no_stream)
@@ -25,7 +25,7 @@
         - [getVideoWidth](#int-getvideowidth)
         - [getVideoHeight](#int-getvideoheight)
         - [isPlaying](#boolean-isplaying)
-- [VPlayerListener](#vplayerlistener)
+- **[VPlayerListener](#vplayerlistener)**
     - Events
         - [onMediaPause](#public-void-onmediapausenotplayingexception-err)
         - [onMediaResume](#public-void-onmediaresumenotplayingexception-result)
