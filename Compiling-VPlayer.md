@@ -34,7 +34,24 @@ This requires some knowledge of NDK but you should be fine if you follow the ins
 
 1. Download the binaries [here (v0.3.0)](https://github.com/matthewn4444/VPlayer_lib/releases/download/v0.3.0/vplayer_lib_binaries.zip).
 
-2. Unzip and extract from root folder (should add files to VPlayer_library/jni/ffmpeg-build)
+2. Download the dependencies [here](https://github.com/matthewn4444/VPlayer_lib/releases/download/v0.3.0/vplayer_dependency_src.zip), which include tropicssl, ffmpeg (headers only) and libyuv.
+
+2. Unzip and extract both from root folder (this should add folders to VPlayer_library/jni/)
+   Your folder structure should look like this under /jni
+
+   ```
+   jni/
+    |- android-ndk-profiler-3.1/
+    |- application/
+    |- ffmpeg/
+    |- ffmpeg-build/
+    |- libyuv/
+    |- tropicssl/
+    |- Android.mk
+    |- Android-tropicssl.mk
+    |- Application.mk
+    |- setup.sh
+   ```
 
 3. Run the script **/<root>/VPlayer_lib/VPlayer_library/jni/setup.sh**. Unfortunately, it will have to download all the submodules. It will download all submodules, then copy all headers from FFmpeg to the jni folder as well as download libyuv.
 
