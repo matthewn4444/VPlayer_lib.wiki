@@ -24,8 +24,8 @@ For Debian/Ubuntu: you can use apt-get
 
 **Download NDK-8** because NDK9+ will not compile FFmpeg out of the box (aka you need to do more work which I am not describing). Put it somewhere easy to access (like in your home directory); **make sure no spaces in the path!**
 
-Linux: [https://dl.google.com/android/ndk/android-ndk-r8e-linux-x86.tar.bz2](https://dl.google.com/android/ndk/android-ndk-r8e-linux-x86.tar.bz2)
-Mac: [https://dl.google.com/android/ndk/android-ndk-r8e-darwin-x86.tar.bz2](https://dl.google.com/android/ndk/android-ndk-r8e-darwin-x86.tar.bz2)
+- Linux: [https://dl.google.com/android/ndk/android-ndk-r8e-linux-x86.tar.bz2](https://dl.google.com/android/ndk/android-ndk-r8e-linux-x86.tar.bz2)
+- Mac: [https://dl.google.com/android/ndk/android-ndk-r8e-darwin-x86.tar.bz2](https://dl.google.com/android/ndk/android-ndk-r8e-darwin-x86.tar.bz2)
 
 ### Cloning the project
 
