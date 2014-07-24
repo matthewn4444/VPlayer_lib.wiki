@@ -50,7 +50,7 @@ This requires some knowledge of NDK but you should be fine if you follow the ins
 
 8. Build VPlayer_lib project and it should compile all the architectures you specified in Android.mk.
 
-## Building from scratch
+## Building from scratch (Hardest method)
 
 Building from scratch allows you to customize FFmpeg for the price of time. You can reduce the file size of the shared library of libFFmpeg.so or add more codecs for the videos.
 
