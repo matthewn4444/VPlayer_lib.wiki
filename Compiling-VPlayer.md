@@ -18,7 +18,7 @@ There are three ways to compile the VPlayer library, This is the order of increa
 
 ## Building with Binaries (Easy Method)
 
-This requires no NDK knowledge, you will be using the prebuilt libraries that I will be providing. You can customize the architecture in _*/<root>/VPlayer_library/jni/Application.mk*_.
+This requires no NDK knowledge, you will be using the prebuilt libraries that I will be providing. You can customize the architecture in _*/<root>/VPlayer_library/jni/Application.mk*_. Do not add native support because it will delete the binary files upon clean.
 
 1. Download the binaries [here (v0.3.0)](https://github.com/matthewn4444/VPlayer_lib/releases/download/v0.3.0/ffmpeg_binaries.zip).
 
@@ -26,9 +26,7 @@ This requires no NDK knowledge, you will be using the prebuilt libraries that I 
 
 3. Import this project into Eclipse (if not done so)
 
-4. You can _*add native source*_ to the project if you want (**not recommended** because clean will delete these files).
-
-5. Attach this project to your Android application project and it should work.
+4. Attach this project to your Android application project and it should work.
 
 ## Building VPlayer with FFmpeg binaries
 
