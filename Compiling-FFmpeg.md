@@ -67,7 +67,9 @@ Starting from line 244 lists a bunch of configurations for FFmpeg. After **--dis
 
 Since I cannot get this to work, you can try building it yourself. The prebuilt libraries do not include these.
 
-## Extra Knowledge (not necessary for building)
+## Extra Stuff
+
+This stuff is not needed for building FFmpeg, just extra information.
 
 ### What _*config_and_build.sh*_ does
 
