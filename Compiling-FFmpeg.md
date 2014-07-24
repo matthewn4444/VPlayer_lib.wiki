@@ -41,11 +41,13 @@ Assuming that you did everything in the prerequisites section, this should be sm
 
 _*Note: If you want to speed up the build process, limit the architectures and/or lessen the codecs.*_
 
-1. Go into the folder **<root>/ffmpeg_build** and run **config_and_build.sh** once. 
+1. Set the path to NDK: ``export NDK=~/<path to NDK>/NDK`` where it should be v8
+
+2. Go into the folder **<root>/ffmpeg_build** and run **config_and_build.sh** once. 
    - If the build fails, you might want to run this again. 
    - If build is succeeds and then if you want to build again, you only need to run **build_android.sh** (you do not need to configure again)
 
-2. The output of the files are in **<root>/VPlayer_library/jni/ffmpeg-build/<arch>/libffmpeg.so**
+3. The output of the files are in **<root>/VPlayer_library/jni/ffmpeg-build/<arch>/libffmpeg.so**
 
 ### Customizing FFmpeg
 
@@ -69,4 +71,24 @@ Since I cannot get this to work, you can try building it yourself. The prebuilt 
 
 ### What _*config_and_build.sh*_ does
 
-On AndroidFFmpeg's readme, he gives some instructions of how to customize 
+On AndroidFFmpeg's readme, he gives some instructions of how to customize before building. The problem is that some of his instructions are out of date and would not work without extra Googling. This script does all of that so it makes this process easier. This is what it does:
+
+1. ``git submodule update --init --recursive``
+   
+   Recursively updates all the submodules and downloads the other libraries (such as libass and FFmpeg)
+
+2. ``svn checkout http://libyuv.googlecode.com/svn/trunk/ ../VPlayer_library/jni/libyuv``
+
+   libyuv is the only library submitted via SVN and it checkouts the project to the jni file of the library
+
+3. ``sh ./autogen.sh`` & ``autoreconf -ivf``
+
+   These two are used to configure the environments for freetype2, fribidi, libass, vo-aacenc and vo-amrwbenc
+
+4. ``addAutomakeOpts``
+
+   Adds ``1iAUTOMAKE_OPTIONS=subdir-objects`` to the Makefile.am files inside vo-aacenc and vo-amrwbenc because it needs them to configure successfully.
+
+5. ``source build_android.sh``
+   Starts the compilation of FFmpeg.
+
