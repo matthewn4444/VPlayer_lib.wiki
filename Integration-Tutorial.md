@@ -166,5 +166,5 @@ mPlayerView.play();
 
 ### Subtitles
 
-To play with subtitles you can use [`setDataSource`](https://github.com/matthewn4444/VPlayer_lib/wiki/VPlayer-API#void-setdatasourcestring-path-string-fontpath) to specify the file and the font file path. If the font does not exist, it will not play anything. Because `setDataPath` chooses the first stream if not specified, you may want to get the information after from [`onMediaSourceLoaded`](https://github.com/matthewn4444/VPlayer_lib/wiki/VPlayer-API#public-void-onmediasourceloadedvplayerexception-err-mediastreaminfo-streams) and set the source again with the correct subtitle stream index.
+To play with subtitles you can use [`setDataSource`](https://github.com/matthewn4444/VPlayer_lib/wiki/VPlayer-API#void-setdatasourcestring-path-string-fontpath) to specify the file and the font file path. If the font does not exist, it will not play anything. Because `setDataSource` chooses the first stream if not specified, you may want to get the information after from [`onMediaSourceLoaded`](https://github.com/matthewn4444/VPlayer_lib/wiki/VPlayer-API#public-void-onmediasourceloadedvplayerexception-err-mediastreaminfo-streams) and set the source again with the correct subtitle stream index.
 
