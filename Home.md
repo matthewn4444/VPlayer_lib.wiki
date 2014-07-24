@@ -13,7 +13,7 @@ Here you will find ways to integrate FFmpeg into your Android application withou
 
 # Compile Source
 - [Compile FFmpeg](https://github.com/matthewn4444/VPlayer_lib/wiki/Compiling-FFmpeg)
-- Compile VPlayer_lib
+- [Compile VPlayer_lib](https://github.com/matthewn4444/VPlayer_lib/wiki/Compiling-VPlayer)
 - Compile the example project
 
 # Integrate into your Project
