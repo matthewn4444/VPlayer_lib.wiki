@@ -2,15 +2,15 @@
 
 There are three ways to compile the VPlayer library, This is the order of increasing difficulty. 
 
-1. **[Easiest]: Download the VPlayer lib binaries (and build only Java code)**
+1. **[Easiest]: [Download the VPlayer lib binaries](#building-with-binaries-easy-method) (and build only Java code)**
 
    This way allows you to build the project without editing any Java or NDK code for this project.
 
-2. **[NDK Knowledge] Download FFmpeg binaries (and compile VPlayer NDK and Java code)**
+2. **[NDK Knowledge] [Download FFmpeg binaries](#building-vplayer-with-ffmpeg-binaries) (and compile VPlayer NDK and Java code)**
 
    This way allows you to edit the VPlayer NDK code without touching FFmpeg.
 
-3. **[NDK Knowledge | Harder] Compile FFmpeg from scratch, then build VPlayer NDK, finally Java**
+3. **[NDK Knowledge | Harder] [Compile FFmpeg from scratch](#building-from-scratch), then build VPlayer NDK, finally Java**
 
    This way allows you to change FFmpeg codecs and binary size as well as the VPlayer NDK code.
 
@@ -56,5 +56,5 @@ Building from scratch allows you to customize FFmpeg for the price of time. You 
 
 1. Build and configure [FFmpeg](https://github.com/matthewn4444/VPlayer_lib/wiki/Compiling-FFmpeg). Once finished the shared libraries would be in jni/ffmpeg-build
 
-2. Follow the instructions from [Building VPlayer with FFmpeg binaries]() starting from step 3.
+2. Follow the instructions from [Building VPlayer with FFmpeg binaries](#building-vplayer-with-ffmpeg-binaries) starting from step 3.
 
