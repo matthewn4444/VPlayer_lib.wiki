@@ -26,6 +26,13 @@
         - [getVideoHeight](#int-getvideoheight)
         - [isPlaying](#boolean-isplaying)
 - [VPlayerListener](#vplayerlistener)
+    - Events
+        - [onMediaPause](#public-void-onmediapausenotplayingexception-err)
+        - [onMediaResume](#public-void-onmediaresumenotplayingexception-result)
+        - [onMediaSeeked](#public-void-onmediaseekednotplayingexception-result)
+        - [onMediaSourceLoaded](#public-void-onmediasourceloadedvplayerexception-err-mediastreaminfo-streams)
+        - [onMediaStop](#public-void-onmediastop)
+        - [onMediaUpdateTime](#public-void-onmediaupdatetimelong-currenttime-long-totalduration-boolean-isfinished)
 
 # VPlayerView
 
