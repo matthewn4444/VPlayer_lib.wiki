@@ -1,7 +1,31 @@
 # Contains
 
 - [VPlayerView](#vplayerview)
-- [VPlayerListener](#VPlayerListener)
+    - Static Constants
+        - [UNKNOWN_STREAM](#public-static-final-int-unknown_stream)
+        - [NO_STREAM](#public-static-final-int-no_stream)
+    - Constructor
+        - [VPlayerView](#vplayerviewactivity-activity)
+    - Setters
+        - [setWindowFullscreen](#void-setwindowfullscreen)
+        - [clearWindowFullscreen](#void-clearwindowfullscreen)
+        - [setDataSource](#void-setdatasourcestring-path-string-fontpath-string-encryptkey-int-videoindex-int-audioindex-int-subtitleindex)
+        - [setLoop](#void-setloopboolean-shouldloop)
+        - [setVideoListener](#void-setvideolistenervplayerlistener-listener)
+    - View LifeCycle
+        - [onPause](#void-onpause)
+        - [onResume](#void-onresume)
+        - [finish](#void-finish)
+    - Video Controls
+        - [pause](#void-pause)
+        - [seek](#void-seeklong-position)
+        - [play](#void-play)
+        - [stop](#void-stop)
+    - Getters
+        - [getVideoWidth](#int-getvideowidth)
+        - [getVideoHeight](#int-getvideoheight)
+        - [isPlaying](#boolean-isplaying)
+- [VPlayerListener](#vplayerlistener)
 
 # VPlayerView
 
