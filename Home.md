@@ -11,9 +11,10 @@ Here you will find ways to integrate FFmpeg into your Android application [witho
 - Changed the Java library to easily integrate a video into a project
 - Added looping functionality
 
+# Documentation
+- [Integration into an Activity]()
+- [API](https://github.com/matthewn4444/VPlayer_lib/wiki/VPlayer-API)
+
 # Compile Source
 - [Compile FFmpeg](https://github.com/matthewn4444/VPlayer_lib/wiki/Compiling-FFmpeg)
 - [Compile VPlayer_lib](https://github.com/matthewn4444/VPlayer_lib/wiki/Compiling-VPlayer)
-- Compile the example project
-
-# Integrate into your Project
