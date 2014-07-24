@@ -1,6 +1,6 @@
 Welcome to the VPlayer_lib wiki!
 
-Here you will find ways to integrate FFmpeg into your Android application without much work. Please read instructions carefully.
+Here you will find ways to integrate FFmpeg into your Android application [without much work](https://github.com/matthewn4444/VPlayer_lib/wiki/Compiling-VPlayer#building-with-binaries-easy-method). Please read instructions carefully.
 
 # Features and Changes
 - Allows video application pausing and resuming when user suspends app (going home or another app)
