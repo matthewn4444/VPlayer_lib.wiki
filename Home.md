@@ -12,7 +12,7 @@ Here you will find ways to integrate FFmpeg into your Android application withou
 - Added looping functionality
 
 # Compile Source
-- Compile FFmpeg
+- [Compile FFmpeg](https://github.com/matthewn4444/VPlayer_lib/wiki/Compiling-FFmpeg)
 - Compile VPlayer_lib
 - Compile the example project
 
