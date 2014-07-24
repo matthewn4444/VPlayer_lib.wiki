@@ -13,7 +13,7 @@ Here you will find ways to integrate FFmpeg into your Android application [witho
 
 # Documentation
 - [Integration into an Activity](https://github.com/matthewn4444/VPlayer_lib/wiki/Integration-Tutorial)
-- [API](https://github.com/matthewn4444/VPlayer_lib/wiki/VPlayer-API)
+- [VPlayer API](https://github.com/matthewn4444/VPlayer_lib/wiki/VPlayer-API)
 
 # Compile Source
 - [Compile FFmpeg](https://github.com/matthewn4444/VPlayer_lib/wiki/Compiling-FFmpeg)
