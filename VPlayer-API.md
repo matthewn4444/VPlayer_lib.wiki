@@ -1,6 +1,11 @@
-The VPlayerView is a View object that you can attach to layouts. It has extra commands to control video such as pause, play and seek.
+# Contains
+
+- VPlayerView
+- VPlayerListener
 
 # VPlayerView
+
+The VPlayerView is a View object that you can attach to layouts. It has extra commands to control video such as pause, play and seek.
 
 ## Static Constants
 
@@ -113,3 +118,41 @@ Stops the player and resets the position back to the beginning of the video
 
 - **Return**: sees if the video is currently playing
 
+# VPlayerListener
+
+This is an abstract class used to get events from VPlayerView.
+
+#### `public void onMediaPause(NotPlayingException err)`
+
+- **Param** err: an error when pausing
+
+This event happens when pausing is successful
+
+#### `public void onMediaResume(NotPlayingException result)`
+
+- **Param** result: an error when resuming
+
+This event happens when resuming is successful
+
+#### `public void onMediaSeeked(NotPlayingException result)`
+
+- **Param** result: an error when seeking
+
+This event happens when seeking is successful
+
+#### `public void onMediaSourceLoaded(VPlayerException err, MediaStreamInfo[] streams)`
+
+- **Param** err: an error when opening network stream or file and playback will not happen
+- **Param** streams: returns all the streams (video, audio and subtitle) contained in current video
+
+#### `public void onMediaStop()`
+
+Stop has occured
+
+#### `public void onMediaUpdateTime(long currentTime, long totalDuration, boolean isFinished)`
+
+- **Param** currentTime: current time of the playback
+- **Param** totalDuration: total number of seconds playing the video
+- **Param** isFinished: true when video is finished playback
+
+This event occurs every second. You can detect when the video has finished and update a seekbar if you implement one.
