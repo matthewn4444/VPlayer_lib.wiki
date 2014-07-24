@@ -131,7 +131,8 @@ mPlayerView.setVideoListener(new VPlayerListener() {
             display.getSize(size);
 
             // Fill the screen with the video with correct aspect ratio
-            FrameLayout.LayoutParams params = (FrameLayout.LayoutParams) mPlayerView.getLayoutParams();
+            FrameLayout.LayoutParams params = (FrameLayout.LayoutParams) 
+                mPlayerView.getLayoutParams();
             params.height = size.y;
             params.width = (int) (size.y * mPlayerView.getVideoWidth() * 1.0 / 
                 mPlayerView.getVideoHeight());
