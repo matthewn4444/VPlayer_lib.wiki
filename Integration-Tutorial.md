@@ -2,6 +2,15 @@ Integrating VPlayer is very easy!
 
 First you must have [compiled the project and imported it into Eclipse](https://github.com/matthewn4444/VPlayer_lib/wiki/Compiling-VPlayer) and attached the library to your project. Now you are ready to use this project and have videos playing in no time!
 
+## Contents
+
+- [Simple Programmatic Example](#simple-programmatic-example)
+- [Layout Example](#layout-example)
+- [Get State Feedback: Listeners](#get-state-feedback)
+- [Resizing Video when Loaded](#resizing-video-when-loaded)
+- [Using VPlayerView Multiple Times](#using-vplayerview-multiple-times)
+- [Subtitles](#subtitles)
+
 # Integrate into an Activity
 
 ### Simple Programmatic Example
@@ -60,7 +69,9 @@ If you include VPlayerView as a view inside layouts, you can do this:
 
 ```xml
 <com.vplayer.VPlayerView
-   id='@+id/video'/>
+   android:layout_width="match_parent"
+   android:layout_height="match_parent"
+   id="@+id/video"/>
 ```
 And in the java code
 
