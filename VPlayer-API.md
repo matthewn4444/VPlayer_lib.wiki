@@ -1,0 +1,115 @@
+The VPlayerView is a View object that you can attach to layouts. It has extra commands to control video such as pause, play and seek.
+
+# VPlayerView
+
+## Static Constants
+
+#### `public static final int UNKNOWN_STREAM`
+
+Allow the player to pick the first available stream (video, audio and/or subtitle).
+
+#### `public static final int NO_STREAM`
+
+Allow the player to not select a video, audio or subtitle stream from video.
+
+## Constructor
+
+#### `VPlayerView(Activity activity)`
+
+- **Param** activity: the activity where you are placing this view
+
+## Setters
+
+#### `void setWindowFullscreen()`
+
+Makes the current activity fullscreen; removes the actionbar etc.
+
+#### `void clearWindowFullscreen()`
+
+Restores the activity's actionbar and goes out of fullscreen
+
+####``void setDataSource(String path, String fontPath, String encryptKey, int videoIndex, int audioIndex, int subtitleIndex)``
+
+- **Param** path: path to the file or url to a video stream
+- **Param** fontPath: path to a font file (*.ttf); null not use subtitles
+- **Param** encryptKey: encryption key if the video has encryption, otherwise can set as null
+- **Param** videoIndex: the video index of the stream to use
+- **Param** audioIndex: the audio index of the stream to use
+- **Param** subtitleIndex: the subtitle index of the stream to use
+
+Streams can specify numbers or static members UNKNOWN_STREAM / NO_STREAM.
+
+_*Note:*_ you can get the metadata of a video and set the stream after from [MediaStreamInfo](https://github.com/matthewn4444/VPlayer_lib/blob/master/VPlayer_library/src/com/vplayer/MediaStreamInfo.java) using the VPlayerListener -> onMediaSourceLoaded
+
+#### `void setDataSource(String path, String fontPath, String encryptionKey)`
+
+Simple method to just run a video with subtitles with encryption key. It will take the first available stream.
+
+#### `void setDataSource(String path, int videoIndex, int audioIndex)`
+
+Simple method to just run a video specifying the video and audio indexes.
+
+#### `void setDataSource(String path, String fontPath)`
+
+Simple method to just run a video with subtitles. It will take the first available stream.
+
+#### `void setDataSource(String path)`
+
+Simple method to just run a video with no encryption or subtitles. It will take the first available stream.
+
+#### `void setLoop(boolean shouldLoop)`
+
+- **Param** shouldLoop: set if the video should play again when finished
+
+#### `void setVideoListener(VPlayerListener listener)`
+
+- **Param** listener: set the event listener to receive video state events
+
+## View LifeCycle
+
+#### `void onPause()`
+
+Activity should call this function on its **onPause()** method.
+
+#### `void onResume()`
+
+Activity should call this function on its **onResume()** method.
+
+#### `void finish()`
+
+Activity should call this function on its **finish()** method. You can also use this in other places if not finish(), then it will close the video player and you cannot use it again.
+
+## Video Controls
+
+These controls are usable as long as **setDataSource** is successful and before **finish()** is called, otherwise these methods are ignored.
+
+#### `void pause()`
+
+Pause the video
+
+#### `void seek(long position)`
+
+- **Param** position: specify the position of playback in seconds
+
+#### `void play()`
+
+Play the current video
+
+#### `void stop()`
+
+Stops the player and resets the position back to the beginning of the video
+
+## Getters
+
+#### `int getVideoWidth()`
+
+- **Return**: gets the video width once video is loaded (wait for _*onMediaSourceLoaded*_ event)
+
+#### `int getVideoHeight()`
+
+- **Return**: gets the video height once video is loaded (wait for _*onMediaSourceLoaded*_ event)
+
+#### `boolean isPlaying()`
+
+- **Return**: sees if the video is currently playing
+
