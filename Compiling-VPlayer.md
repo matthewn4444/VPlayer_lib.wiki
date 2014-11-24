@@ -67,7 +67,7 @@ This requires some knowledge of NDK but you should be fine if you follow the ins
 
 9. If it does not compile because of a subtitle issue, open player.c and comment out the subtitle definition and try to rebuild again.
 
-```// #define SUBTITLES```
+    ```// #define SUBTITLES```
 
 ## Building from scratch (Hardest method)
 
