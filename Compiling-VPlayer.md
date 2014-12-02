@@ -20,7 +20,7 @@ There are three ways to compile the VPlayer library, This is the order of increa
 
 This requires no NDK knowledge, you will be using the prebuilt libraries that I will be providing. You can customize the architecture in _*/<root>/VPlayer_library/jni/Application.mk*_. Do not add native support because it will delete the binary files upon clean.
 
-1. Download the binaries [here (v0.3.0)](https://github.com/matthewn4444/VPlayer_lib/releases/download/v0.3.0/ffmpeg_binaries.zip).
+1. Download the binaries [here (v0.3.0)](https://github.com/matthewn4444/VPlayer_lib/releases/download/v0.3.0/vplayer_lib_binaries.zip).
 
 2. Unzip and extract from root folder (should add files to /libs)
 
@@ -32,7 +32,7 @@ This requires no NDK knowledge, you will be using the prebuilt libraries that I 
 
 This requires some knowledge of NDK but you should be fine if you follow the instructions.
 
-1. Download the binaries [here (v0.3.0)](https://github.com/matthewn4444/VPlayer_lib/releases/download/v0.3.0/vplayer_lib_binaries.zip).
+1. Download the binaries [here (v0.3.0)](https://github.com/matthewn4444/VPlayer_lib/releases/download/v0.3.0/ffmpeg_binaries.zip).
 
 2. Download the dependencies [here](https://github.com/matthewn4444/VPlayer_lib/releases/download/v0.3.0/vplayer_dependency_src.zip), which include tropicssl, ffmpeg (headers only) and libyuv.
 
