@@ -56,6 +56,8 @@ _*Note: If you want to speed up the build process, limit the architectures and/o
 
 Edit the file **<root>/ffmpeg_build/build_android.sh**
 
+You also need to change the architecture to point to the correct version of NDK: _<ndk>/toolchains/arm-linux-androideabi-4.4.3/prebuilt/**linux-x86_64**_
+
 #### Customize Architectures
 
 At the bottom, there are code blocks for arm v5, x86, mips, arm v7vfpv3 and arm v7 + neon. Remember with this file, it builds each at over 30mb each, limiting which architecture to build will reduce build time.
