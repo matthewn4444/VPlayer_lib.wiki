@@ -16,6 +16,7 @@ You need the following tools:
 - pkg-config
 - git
 - svn
+- libtool
 
 For mac: you have to install xcode and command tools from xcode preferences (tool brew from homebrew project)
 For Debian/Ubuntu: you can use apt-get
