@@ -35,11 +35,7 @@ Clone the project:
 
 ``git clone git@github.com:matthewn4444/VPlayer_lib.git``
 
-## Building Source
-
-Assuming that you did everything in the prerequisites section, this should be smooth
-
-### Building FFmpeg
+## Building Source and FFmpeg
 
 _*Note: If you want to speed up the build process, limit the architectures and/or lessen the codecs.*_
 
