@@ -1,6 +1,6 @@
 This page describes how to compile FFmpeg using NDK for Android. This is a more advanced challenge and is not for beginners that are learning NDK.
 
-This is **not a mandatory step** to integrate a basic video player into your application, to integrate **without compiling FFmpeg**, go [here](). However if you want to reduce the binary size or limit the codecs etc, this is will be useful.
+This is **not a mandatory step** to integrate a basic video player into your application, to integrate **without compiling FFmpeg**, go [here](https://github.com/matthewn4444/VPlayer_lib/wiki/Compiling-VPlayer#building-vplayer-with-ffmpeg-binaries). However if you want to reduce the binary size or limit the codecs etc, this is will be useful.
 
 ## Prerequisites
 
