@@ -1,42 +1,25 @@
 # Compilation Methods
 
-There are three ways to compile the VPlayer library, This is the order of increasing difficulty. 
+There are two ways to compile the VPlayer library, This is the order of increasing difficulty. 
 
-1. **[Easiest]: [Download the VPlayer lib binaries](#building-with-binaries-easy-method) (and build only Java code)**
-
-   This way allows you to build the project without editing any Java or NDK code for this project.
-
-2. **[NDK Knowledge] [Download FFmpeg binaries](#building-vplayer-with-ffmpeg-binaries) (and compile VPlayer NDK and Java code)**
+1. **[NDK Knowledge] [Download FFmpeg binaries](#building-vplayer-with-ffmpeg-binaries) (and compile VPlayer NDK and Java code)**
 
    This way allows you to edit the VPlayer NDK code without touching FFmpeg.
 
-3. **[NDK Knowledge | Harder] [Compile FFmpeg from scratch](#building-from-scratch), then build VPlayer NDK, finally Java**
+2. **[NDK Knowledge | Harder] [Compile FFmpeg from scratch](#building-from-scratch), then build VPlayer NDK, finally Java**
 
    This way allows you to change FFmpeg codecs and binary size as well as the VPlayer NDK code.
 
 # Building VPlayer
 
-## Building with Binaries (Easy Method)
-
-This requires no NDK knowledge, you will be using the prebuilt libraries that I will be providing. You can customize the architecture in _*/<root>/VPlayer_library/jni/Application.mk*_. Do not add native support because it will delete the binary files upon clean.
-
-1. Download the binaries [here (v0.3.0)](https://github.com/matthewn4444/VPlayer_lib/releases/download/v0.3.0/vplayer_lib_binaries.zip).
-
-2. Unzip and extract from root folder (should add files to /libs)
-
-3. Import this project into Eclipse (if not done so)
-
-4. Attach this project to your Android application project and it should work.
-
 ## Building VPlayer with FFmpeg binaries
-
-This requires some knowledge of NDK but you should be fine if you follow the instructions.
 
 1. Download the binaries [here (v0.3.0)](https://github.com/matthewn4444/VPlayer_lib/releases/download/v0.3.0/ffmpeg_binaries.zip).
 
-2. Download the dependencies [here](https://github.com/matthewn4444/VPlayer_lib/releases/download/v0.3.0/vplayer_dependency_src.zip), which include tropicssl, ffmpeg (headers only) and libyuv.
+3. Get the dependencies: tropicssl, ffmpeg (headers only) and libyuv (DO ONE of the following):
+   1. **Unzip and extract** the [dependencies](https://github.com/matthewn4444/VPlayer_lib/releases/download/v0.3.0/vplayer_dependency_src.zip) from root folder (this should add folders to VPlayer_library/jni/)
+   2. **OR** Run the script **/{root}/VPlayer_lib/VPlayer_library/jni/setup.sh**.
 
-2. Unzip and extract both from root folder (this should add folders to VPlayer_library/jni/)
    Your folder structure should look like this under /jni
 
    ```
@@ -53,27 +36,27 @@ This requires some knowledge of NDK but you should be fine if you follow the ins
     |- setup.sh
    ```
 
-3. Run the script **/<root>/VPlayer_lib/VPlayer_library/jni/setup.sh**. Unfortunately, it will have to download all the submodules. It will download all submodules, then copy all headers from FFmpeg to the jni folder as well as download libyuv.
+3. [Optional] Edit the **Application.mk** to change architectures
 
-4. Import this project into Eclipse.
+4. [Optional] Edit the **Android.mk**:
+   - _FEATURE_NEON_: if you comment this, you need to remove _NativeTester_ code in _VPlayerController.java@LINE292_
+   - _SUBTITLES_: remove if you do not want subtitle support
+   - _MODULE_ENCRYPT_: remove if you do not want encryption for networking
+   - _LIBRARY_PROFILER_: remove if you do not want the profiler
 
-5. Add Native Support to this project (Right click project > Android Tools > Add Native Support). If there is no option, then it already has native support. Delete the generated file _*VPlayer_lib.cpp*_ (if exists).
+5. Import this project into Eclipse.
 
-6. [Optional] Edit the Application.mk and Android.mk to reduce architecture and/or remove Neon
+6. Compile the native application with NDK (DO ONE of the following):
+   1. Go to **/{root}/VPlayer_library/jni** and run ```ndk-build```
+   2. **OR** Add Native Support to _VPlayer_library_ in Eclipse and build it
 
-7. Add VPlayer_lib project to your Android project.
+7. [Optional] You can also build the _VPlayerExample_ project to run videos on your phone
 
-8. Build VPlayer_lib project and it should compile all the architectures you specified in Android.mk.
-
-9. If it does not compile because of a subtitle issue, open player.c and comment out the subtitle definition and try to rebuild again.
-
-    ```// #define SUBTITLES```
-
-## Building from scratch (Hardest method)
+## Building from scratch (Hard method)
 
 Building from scratch allows you to customize FFmpeg for the price of time. You can reduce the file size of the shared library of libFFmpeg.so or add more codecs for the videos.
 
-1. Build and configure [FFmpeg](https://github.com/matthewn4444/VPlayer_lib/wiki/Compiling-FFmpeg). Once finished the shared libraries would be in jni/ffmpeg-build
+1. [Build and configure FFmpeg](https://github.com/matthewn4444/VPlayer_lib/wiki/Compiling-FFmpeg). Once finished the shared libraries would be in jni/ffmpeg-build
 
-2. Follow the instructions from [Building VPlayer with FFmpeg binaries](#building-vplayer-with-ffmpeg-binaries) starting from step 3.
+2. Follow the instructions from [Building VPlayer with FFmpeg binaries](#building-vplayer-with-ffmpeg-binaries) starting from step 2.
 
