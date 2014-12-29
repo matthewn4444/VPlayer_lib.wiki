@@ -56,19 +56,19 @@ _*Note: If you want to speed up the build process, limit the architectures and/o
 
 3. The output of the files are in **{root}/VPlayer_library/jni/ffmpeg-build/{arch}/libffmpeg.so**
 
-### Customizing FFmpeg
+## Customizing FFmpeg
 
 Edit the file **{root}/ffmpeg_build/build_android.sh** under _function build_ffmpeg_
 
-#### Customize Architectures
+### Customize Architectures
 
 Go to **{root}/VPlayer_library/jni/Application.mk** and modify which architectures to change. _armeabi-v7a_ will build with neon. All will work too but it might fail later when building the apk because I did not add 64bit support yet. Each build will take a long time so try to reduce your architecture list.
 
-#### Customize Codecs
+### Customize Codecs
 
 Starting from line 316 lists a bunch of configurations for FFmpeg. After **--disable-everything** you can disable enable certain codecs. [Here](http://ffmpeg.mplayerhq.hu/general.html) is some more information.
 
-#### x264
+### x264
 
 Since I cannot get this to work, you can try building it yourself. The prebuilt libraries do not include these.
 
