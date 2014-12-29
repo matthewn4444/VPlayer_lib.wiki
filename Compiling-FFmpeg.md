@@ -15,20 +15,19 @@ You need the following tools:
 - automake
 - pkg-config
 - git
-- svn
+- svn (subversion)
 - libtool
 
+**Command (Debian/Ubuntu):**
+
+``sudo apt-get install autoconf autoconf-archive automake pkg-config git subversion libtool``
+
 For mac: you have to install xcode and command tools from xcode preferences (tool brew from homebrew project)
-For Debian/Ubuntu: you can use apt-get
 
-**Download [Eclipse](https://developer.android.com/sdk/index.html)** and setup the environment for Android (or [Android Studio](https://developer.android.com/sdk/installing/studio.html), or use Ant if you want). Note that this wiki only mentions about Eclipse, the other stuff you have to learn yourself.
 
-**Download NDK-8** because NDK9+ will not compile FFmpeg out of the box (aka you need to do more work which I am not describing). Put it somewhere easy to access (like in your home directory); **make sure no spaces in the path!**
+**Download [Eclipse](https://developer.android.com/sdk/index.html)** and setup the environment for Android (or [Android Studio](https://developer.android.com/sdk/installing/studio.html), or use Ant if you want).
 
-- Linux: [https://dl.google.com/android/ndk/android-ndk-r8e-linux-x86.tar.bz2](https://dl.google.com/android/ndk/android-ndk-r8e-linux-x86.tar.bz2)
-- Linux 64bit: [https://dl.google.com/android/ndk/android-ndk-r8e-linux-x86_64.tar.bz2](https://dl.google.com/android/ndk/android-ndk-r8e-linux-x86_64.tar.bz2)
-- Mac: [https://dl.google.com/android/ndk/android-ndk-r8e-darwin-x86.tar.bz2](https://dl.google.com/android/ndk/android-ndk-r8e-darwin-x86.tar.bz2)
-- Mac 64bit: [https://dl.google.com/android/ndk/android-ndk-r8e-darwin-x86_64.tar.bz2](https://dl.google.com/android/ndk/android-ndk-r8e-darwin-x86_64.tar.bz2)
+**Download any version of [NDK](https://developer.android.com/tools/sdk/ndk/index.html)** (can also build with the x64 variant and preferably new versions)
 
 ### Cloning the project
 
@@ -44,29 +43,30 @@ Assuming that you did everything in the prerequisites section, this should be sm
 
 _*Note: If you want to speed up the build process, limit the architectures and/or lessen the codecs.*_
 
-1. Set the path to NDK: ``export NDK=~/<path to NDK>/NDK`` where it should be v8
+1. Set the path to NDK: ``export NDK=~/<path to NDK>/NDK`` (you can store it in your ~/.bashrc file if you want)
 
-2. Go into the folder **<root>/ffmpeg_build** and run **config_and_build.sh** once. 
-   - If the build fails, you might want to run this again. 
-   - If build is succeeds and then if you want to build again, you only need to run **build_android.sh** (you do not need to configure again)
+2. Go into the folder **{root}/VPlayer_library/jni** and edit **Application.mk**:
+   - Modify **APP_ABI** for which architectures to build for (armeabi, armeabi-v7a, x86, or mips)
+   - Modify **APP_PLATFORM** for which platform to build with (if you use a higher number, it will choose the next lower version; e.g you choose _android-10_, it will choose _android-9_ if 10 doesn't exist)
 
-3. The output of the files are in **<root>/VPlayer_library/jni/ffmpeg-build/<arch>/libffmpeg.so**
+2. Go into the folder **{root]/ffmpeg_build** and run **config_and_build.sh** once. 
+   - This will build with the newest toolchain from your NDK folder. If you want to use a specific version, modify it in the _android_android.sh_ file
+   - If the build fails, you might want to run this again.
+   - If the build succeeds and then if you want to build again, you only need to run **build_android.sh** (you do not need to configure again)
+
+3. The output of the files are in **{root}/VPlayer_library/jni/ffmpeg-build/{arch}/libffmpeg.so**
 
 ### Customizing FFmpeg
 
-Edit the file **<root>/ffmpeg_build/build_android.sh**
-
-You also need to change the architecture to point to the correct version of NDK: _<ndk>/toolchains/arm-linux-androideabi-4.4.3/prebuilt/**linux-x86_64**_
+Edit the file **{root}/ffmpeg_build/build_android.sh** under _function build_ffmpeg_
 
 #### Customize Architectures
 
-At the bottom, there are code blocks for arm v5, x86, mips, arm v7vfpv3 and arm v7 + neon. Remember with this file, it builds each at over 30mb each, limiting which architecture to build will reduce build time.
-
-You can comment an entire block to ignore the build for a certain architecture.
+Go to **{root}/VPlayer_library/jni/Application.mk** and modify which architectures to change. _armeabi-v7a_ will build with neon. All will work too but it might fail later when building the apk because I did not add 64bit support yet. Each build will take a long time so try to reduce your architecture list.
 
 #### Customize Codecs
 
-Starting from line 244 lists a bunch of configurations for FFmpeg. After **--disable-everything** you can disable enable certain codecs. [Here](http://ffmpeg.mplayerhq.hu/general.html) is some more information.
+Starting from line 316 lists a bunch of configurations for FFmpeg. After **--disable-everything** you can disable enable certain codecs. [Here](http://ffmpeg.mplayerhq.hu/general.html) is some more information.
 
 #### x264
 
