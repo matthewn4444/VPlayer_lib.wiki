@@ -6,7 +6,7 @@ There are two ways to compile the VPlayer library, This is the order of increasi
 
    This way allows you to edit the VPlayer NDK code without touching FFmpeg.
 
-2. **[NDK Knowledge | Harder] [Compile FFmpeg from scratch](#building-from-scratch), then build VPlayer NDK, finally Java**
+2. **[NDK Knowledge | Harder] [Compile FFmpeg from scratch](#building-from-scratch-hard-method), then build VPlayer NDK, finally Java**
 
    This way allows you to change FFmpeg codecs and binary size as well as the VPlayer NDK code.
 
