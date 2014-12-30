@@ -64,10 +64,6 @@ Go to **{root}/VPlayer_library/jni/Application.mk** and modify which architectur
 
 Starting from line 316 lists a bunch of configurations for FFmpeg. After **--disable-everything** you can disable enable certain codecs. [Here](http://ffmpeg.mplayerhq.hu/general.html) is some more information.
 
-### x264
-
-Since I cannot get this to work, you can try building it yourself. The prebuilt libraries do not include these.
-
 ## Extra Stuff
 
 This stuff is not needed for building FFmpeg, just extra information.
