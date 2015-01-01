@@ -14,6 +14,17 @@ Here you will find ways to integrate FFmpeg into your Android application [witho
 - Changed the Java library to easily integrate a video into a project
 - Added looping functionality
 
+# Libraries Used
+- FFmpeg: 2.5.2
+- x264: newest (Dec 2014)
+- freetype2: 2.5.4
+- libpng: 1.6.15
+- libass: 0.12.0
+- vo-aacenc: 0.1.3
+- vo-amrwbenc: 0.1.3
+- fribidi: 0.19.6
+- fdk-aac: 0.1.3
+
 # Documentation
 - [Integration into an Activity](https://github.com/matthewn4444/VPlayer_lib/wiki/Integration-Tutorial)
 - [VPlayer API](https://github.com/matthewn4444/VPlayer_lib/wiki/VPlayer-API)
