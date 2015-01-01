@@ -1,4 +1,4 @@
-This page describes how to compile FFmpeg using NDK for Android. This is a more advanced challenge and is not for beginners that are learning NDK.
+This page describes how to compile FFmpeg using NDK for Android. This is a more intermediate challenge.
 
 This is **not a mandatory step** to integrate a basic video player into your application, to integrate **without compiling FFmpeg**, go [here](https://github.com/matthewn4444/VPlayer_lib/wiki/Compiling-VPlayer#building-vplayer-with-ffmpeg-binaries). However if you want to reduce the binary size or limit the codecs etc, this is will be useful.
 
@@ -15,12 +15,11 @@ You need the following tools:
 - automake
 - pkg-config
 - git
-- svn (subversion)
 - libtool
 
 **Command (Debian/Ubuntu):**
 
-``sudo apt-get install autoconf autoconf-archive automake pkg-config git subversion libtool``
+``sudo apt-get install autoconf autoconf-archive automake pkg-config git libtool``
 
 For mac: you have to install xcode and command tools from xcode preferences (tool brew from homebrew project)
 
@@ -64,6 +63,20 @@ Go to **{root}/VPlayer_library/jni/Application.mk** and modify which architectur
 
 Starting from line 316 lists a bunch of configurations for FFmpeg. After **--disable-everything** you can disable enable certain codecs. [Here](http://ffmpeg.mplayerhq.hu/general.html) is some more information.
 
+### Customize Subtitles
+
+To reduce the file size of _libffmpeg.so_ you can build without subtitles if you don't need them. 
+
+Go to **{root}/VPlayer_library/jni/Application.mk** and comment out ``SUBTITLES=yes`` and it will not compile with subtitles. Likewise, uncomment the line to allow subtitles. You will save about 1-2mb off the shared library. Deciding to compile the NDK application with subtitles will lead to build errors when not compiling FFmpeg with subtitles.
+
+### Customize Toolchain Version
+
+Edit **{root}/ffmpeg_build/build_android.sh** by uncommenting ``TOOLCHAIN_VER=4.6`` and change number with the number available in your toolchain library **{path to ndk}/toolchains/**. For a clang version, use ``TOOLCHAIN_VER=clang4.9``.
+
+### Customize to use x264
+
+If you do not need _libx264_ then edit **{root}/ffmpeg_build/build_android.sh** and comment ``ENABLE_X264=yes``.
+
 ## Extra Stuff
 
 This stuff is not needed for building FFmpeg, just extra information.
@@ -76,17 +89,13 @@ On AndroidFFmpeg's readme, he gives some instructions of how to customize before
    
    Recursively updates all the submodules and downloads the other libraries (such as libass and FFmpeg)
 
-2. ``svn checkout http://libyuv.googlecode.com/svn/trunk/ ../VPlayer_library/jni/libyuv``
-
-   libyuv is the only library submitted via SVN and it checkouts the project to the jni file of the library
-
-3. ``sh ./autogen.sh`` & ``autoreconf -ivf``
+2. ``sh ./autogen.sh`` & ``autoreconf -ivf``
 
    These two are used to configure the environments for freetype2, fribidi, libass, vo-aacenc and vo-amrwbenc
 
-4. ``addAutomakeOpts``
+3. ``addAutomakeOpts``
 
    Adds ``1iAUTOMAKE_OPTIONS=subdir-objects`` to the Makefile.am files inside vo-aacenc and vo-amrwbenc because it needs them to configure successfully.
 
-5. ``source build_android.sh``
+4. ``source build_android.sh``
    Starts the compilation of FFmpeg.
