@@ -1,0 +1,18 @@
+Here is a list of TODOs for the future.
+
+- Enable [multithread support](https://github.com/appunite/AndroidFFmpeg/commit/74e3a01a045f5f174c1889aecc94278d23d2f25f)
+```
+    //enable multi-thread decode video, 
+    //the thread_count should be match with the cpu cores,
+    //you can get this form java or use cpufeature lib
+    //here I am fixed it with 4.
+    if (ctx->codec_type == AVMEDIA_TYPE_VIDEO) {
+        ctx->thread_count = 4;
+    }
+```
+
+- Fix [memset to match original source](https://github.com/appunite/AndroidFFmpeg/commit/b5c9271adfd1a0ddcb0a30a269b78c3c5e594707)
+
+- [Playing video without audio track](https://github.com/appunite/AndroidFFmpeg/commit/50cfb7646877e21bcf5edd452591bdab079ff181)
+
+
