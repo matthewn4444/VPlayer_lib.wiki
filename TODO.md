@@ -1,6 +1,8 @@
 Here is a list of TODOs for the future.
 
 - Enable [multithread support](https://github.com/appunite/AndroidFFmpeg/commit/74e3a01a045f5f174c1889aecc94278d23d2f25f)
+       - Grab the number of cores in java and send it as c arguments
+       - set this statement as number of cores
 ```
     //enable multi-thread decode video, 
     //the thread_count should be match with the cpu cores,
@@ -10,8 +12,6 @@ Here is a list of TODOs for the future.
         ctx->thread_count = 4;
     }
 ```
-   - Grab the number of cores in java and send it as c arguments
-   - set this statement as number of cores
 
 - Fix [memset to match original source](https://github.com/appunite/AndroidFFmpeg/commit/b5c9271adfd1a0ddcb0a30a269b78c3c5e594707)
 
