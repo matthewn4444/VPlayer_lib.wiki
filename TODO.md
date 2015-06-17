@@ -10,9 +10,12 @@ Here is a list of TODOs for the future.
         ctx->thread_count = 4;
     }
 ```
+   - Grab the number of cores in java and send it as c arguments
+   - set this statement as number of cores
 
 - Fix [memset to match original source](https://github.com/appunite/AndroidFFmpeg/commit/b5c9271adfd1a0ddcb0a30a269b78c3c5e594707)
 
-- [Playing video without audio track](https://github.com/appunite/AndroidFFmpeg/commit/50cfb7646877e21bcf5edd452591bdab079ff181)
+   - Remove my code added and test if this actually works
 
+- [Playing video without audio track](https://github.com/appunite/AndroidFFmpeg/commit/50cfb7646877e21bcf5edd452591bdab079ff181)
 
