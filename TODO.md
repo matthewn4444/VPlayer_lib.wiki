@@ -17,5 +17,6 @@ Here is a list of TODOs for the future.
 
    - Remove my code added and test if this actually works
 
-- [Playing video without audio track](https://github.com/appunite/AndroidFFmpeg/commit/50cfb7646877e21bcf5edd452591bdab079ff181)
+- [Playing video without audio track] (https://github.com/appunite/AndroidFFmpeg/commit/50cfb7646877e21bcf5edd452591bdab079ff181) with [fix](https://github.com/appunite/AndroidFFmpeg/commit/4476826ea87972f41eb485fcab82bb50ddb04921)
 
+Last update was June 19
