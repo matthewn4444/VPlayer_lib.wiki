@@ -1,5 +1,7 @@
 Here is a list of TODOs for the future.
 
+- Add [Armv8 (64 bit)](https://github.com/Douvi/AndroidFFmpeg/commit/815bfafc618df87b7a4dfd64ddea7c1ac94ff80e)
+
 - Enable [multithread support](https://github.com/appunite/AndroidFFmpeg/commit/74e3a01a045f5f174c1889aecc94278d23d2f25f)
        - Grab the number of cores in java and send it as c arguments
        - set this statement as number of cores
