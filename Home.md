@@ -23,7 +23,7 @@ Here you will find ways to integrate FFmpeg into your Android application [witho
 - vo-aacenc: 0.1.3
 - vo-amrwbenc: 0.1.3
 - fribidi: 0.19.6
-- fdk-aac: 0.1.3
+- fdk-aac: 0.1.4
 - tropicssl: newest (Dec 2014)
 - libyuv: newest (Dec 2014)
 
