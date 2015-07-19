@@ -38,7 +38,7 @@ Clone the project:
 
 _*Note: If you want to speed up the build process, limit the architectures and/or lessen the codecs.*_
 
-1. Set the path to NDK: ``export NDK=~/<path to NDK>/NDK`` (you can store it in your ~/.bashrc file if you want)
+1. Set the path to NDK: ``export NDK=~/<path to NDK>/NDK`` (storing the path in ~/.bashrc file does not work but export does)
 
 2. Go into the folder **{root}/VPlayer_library/jni** and edit **Application.mk**:
    - Modify **APP_ABI** for which architectures to build for (armeabi, armeabi-v7a, x86, or mips)
