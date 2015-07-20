@@ -32,13 +32,13 @@ For mac: you have to install xcode and command tools from xcode preferences (too
 
 Clone the project:
 
-``git clone git@github.com:matthewn4444/VPlayer_lib.git``
+``git clone https://github.com/matthewn4444/VPlayer_lib.git``
 
 ## Building Source and FFmpeg
 
 _*Note: If you want to speed up the build process, limit the architectures and/or lessen the codecs.*_
 
-1. Set the path to NDK: ``export NDK=~/<path to NDK>/NDK`` (storing the path in ~/.bashrc file does not work but export does)
+1. Set the path to NDK in ``~/.bashrc`` or run ``export NDK=~/<path to NDK>/NDK`` in terminal
 
 2. Go into the folder **{root}/VPlayer_library/jni** and edit **Application.mk**:
    - Modify **APP_ABI** for which architectures to build for (armeabi, armeabi-v7a, x86, or mips)
@@ -51,7 +51,7 @@ _*Note: If you want to speed up the build process, limit the architectures and/o
 
 3. The output of the files are in **{root}/VPlayer_library/jni/ffmpeg-build/{arch}/libffmpeg.so**
 
-## Customizing FFmpeg
+## Customizing FFmpeg [Optional]
 
 Edit the file **{root}/ffmpeg_build/build_android.sh** under _function build_ffmpeg_
 
@@ -61,7 +61,7 @@ Go to **{root}/VPlayer_library/jni/Application.mk** and modify which architectur
 
 ### Customize Codecs
 
-Starting from line 316 lists a bunch of configurations for FFmpeg. After **--disable-everything** you can disable enable certain codecs. [Here](http://ffmpeg.mplayerhq.hu/general.html) is some more information.
+Starting from line 386 lists a bunch of configurations for FFmpeg. You can add/remove codecs by adding them here. [Here](http://ffmpeg.mplayerhq.hu/general.html) is some more information.
 
 ### Customize Subtitles
 
@@ -71,7 +71,7 @@ Go to **{root}/VPlayer_library/jni/Application.mk** and comment out ``SUBTITLES=
 
 ### Customize Toolchain Version
 
-Edit **{root}/ffmpeg_build/build_android.sh** by uncommenting ``TOOLCHAIN_VER=4.6`` and change number with the number available in your toolchain library **{path to ndk}/toolchains/**. For a clang version, use ``TOOLCHAIN_VER=clang4.9``.
+Edit **{root}/ffmpeg_build/build_android.sh** by uncommenting ``TOOLCHAIN_VER=4.6`` and change number with the number available in your toolchain library **{path to ndk}/toolchains/**. By default it will pick the newest toolchain provided. For a clang version, use ``TOOLCHAIN_VER=clang4.9``.
 
 ### Customize to use x264
 
