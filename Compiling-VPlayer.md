@@ -39,7 +39,7 @@ There are two ways to compile the VPlayer library, This is the order of increasi
 
 4. [Optional] Edit the **Android.mk**:
    - _FEATURE_NEON_: if you comment this, you need to remove _NativeTester_ code in _VPlayerController.java@LINE292_
-   - _SUBTITLES_: remove if you do not want subtitle support
+   - _SUBTITLES_: remove if you do not want subtitle support;** if you download the binaries without subtitles you must comment this out**
    - _MODULE_ENCRYPT_: remove if you do not want encryption for networking
    - _LIBRARY_PROFILER_: remove if you do not want the profiler
 
