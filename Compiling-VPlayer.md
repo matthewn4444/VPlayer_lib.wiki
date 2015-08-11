@@ -43,13 +43,11 @@ There are two ways to compile the VPlayer library, This is the order of increasi
    - _MODULE_ENCRYPT_: remove if you do not want encryption for networking
    - _LIBRARY_PROFILER_: remove if you do not want the profiler
 
-5. Import this project into Eclipse.
+5. Import this project into Android Studio.
 
-6. Compile the native application with NDK (DO ONE of the following):
-   1. Go to **/{root}/VPlayer_library/jni** and run ```ndk-build```
-   2. **OR** Add Native Support to _VPlayer_library_ in Eclipse and build it
+6. Once imported, it will ask you to locate NDK folder, you must do that
 
-7. [Optional] You can also build the _VPlayerExample_ project to run videos on your phone
+7. Wait for it to build or start the build yourself from the menu and it will build VPlayerExample.apk
 
 ## Building from scratch (Hard method)
 
