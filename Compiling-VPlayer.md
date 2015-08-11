@@ -1,4 +1,4 @@
-# Including VPlayer_library as a module in Android Studio
+# Include in Project
 
 1. First clone this project in the root of your project `https://github.com/matthewn4444/VPlayer_lib.git`
 
