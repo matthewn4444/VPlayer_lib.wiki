@@ -1,3 +1,25 @@
+# Including VPlayer_library as a module in Android Studio
+
+1. First clone this project in the root of your project `https://github.com/matthewn4444/VPlayer_lib.git`
+
+2. Edit your project's **settings.gradle** and add these two lines at the bottom
+   ```
+   include ':VPlayer_library'
+   project(':VPlayer_library').projectDir = new File(settingsDir, 'VPlayer_lib/VPlayer_library')
+   ```
+   *Note that the settingsDir should point relative path to VPlayer_library folder*
+
+3. Edit your application's *build.gradle* file to add the dependency by adding this:
+
+   ```
+   dependencies {
+       ...
+       compile project(':VPlayer_library')
+       ...
+   }
+   ```
+4. After synchronizing your project, follow the below instructions to resolve the errors related to this project in Android Studio
+
 # Compilation Methods
 
 There are two ways to compile the VPlayer library, This is the order of increasing difficulty. 
@@ -56,4 +78,3 @@ Building from scratch allows you to customize FFmpeg for the price of time. You 
 1. [Build and configure FFmpeg](https://github.com/matthewn4444/VPlayer_lib/wiki/Compiling-FFmpeg). Once finished the shared libraries would be in jni/ffmpeg-build
 
 2. Follow the instructions from [Building VPlayer with FFmpeg binaries](#building-vplayer-with-ffmpeg-binaries) starting from step 2.
-
