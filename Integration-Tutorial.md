@@ -1,6 +1,6 @@
 Integrating VPlayer is very easy!
 
-First you must have [compiled the project and imported it into Eclipse](https://github.com/matthewn4444/VPlayer_lib/wiki/Compiling-VPlayer) and attached the library to your project. Now you are ready to use this project and have videos playing in no time!
+First you must have [compiled the project and imported it into Android Studio](https://github.com/matthewn4444/VPlayer_lib/wiki/Compiling-VPlayer) and attached the library to your project. Now you are ready to use this project and have videos playing in no time!
 
 ## Contents
 
