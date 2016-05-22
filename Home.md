@@ -3,7 +3,7 @@ Welcome to the VPlayer_lib wiki!
 Here you will find ways to integrate FFmpeg into your Android application [without much work](https://github.com/matthewn4444/VPlayer_lib/wiki/Compiling-VPlayer#building-with-binaries-easy-method). Please read instructions carefully.
 
 # Features and Changes
-- Able to compile with gcc 4.9+ toolchain and NDK r10e (32 or 64bit)
+- Able to compile with gcc 4.9+ toolchain and NDK r11c (32 or 64bit)
 - Updated with the newest versions of each library
 - Super easy way to compile FFmpeg from scratch without hassles
 - Fixes crashing issue when using the same video player for multiple videos (with or without subs)
