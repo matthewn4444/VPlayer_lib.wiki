@@ -34,7 +34,7 @@ For mac: you have to install xcode and command tools from xcode preferences (too
 
 Clone the project:
 
-``git clone git@github.com:matthewn4444/VPlayer_lib.git``
+``git clone https://github.com/matthewn4444/VPlayer_lib.git``
 
 ## Building Source and FFmpeg
 
