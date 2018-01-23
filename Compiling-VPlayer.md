@@ -36,6 +36,8 @@ There are two ways to compile the VPlayer library, This is the order of increasi
 
 ## Building VPlayer with FFmpeg binaries
 
+**Note that current state of the build below binaries will not work.**
+
 1. Download the binaries [here (v0.3.2)](https://github.com/matthewn4444/VPlayer_lib/releases/download/v0.3.2/ffmpeg_binaries.zip) **or** without subtitles [here](https://github.com/matthewn4444/VPlayer_lib/releases/download/v0.3.2/ffmpeg_binaries_without_subs.zip)
 3. Get the dependencies: tropicssl, ffmpeg (headers only) and libyuv (DO ONE of the following):
    1. **Unzip and extract** the [dependencies](https://github.com/matthewn4444/VPlayer_lib/releases/download/v0.3.2/vplayer_dependency_src.zip) from root folder (this should add folders to VPlayer_library/jni/)
