@@ -23,7 +23,7 @@ You need the following tools:
 
 **Command (Debian/Ubuntu):**
 
-``sudo apt-get install autoconf autoconf-archive automake pkg-config git libtool yasm nasm python autopoint gperf``
+``sudo apt-get install -y autoconf autoconf-archive automake pkg-config git libtool yasm nasm python autopoint gperf``
 
 For mac: you have to install xcode and command tools from xcode preferences (tool brew from homebrew project)
 
