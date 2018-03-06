@@ -23,7 +23,7 @@ You need the following tools:
 
 **Command (Debian/Ubuntu):**
 
-``sudo apt-get install autoconf autoconf-archive automake pkg-config git libtool yasm nasm``
+``sudo apt-get install autoconf autoconf-archive automake pkg-config git libtool yasm nasm python``
 
 For mac: you have to install xcode and command tools from xcode preferences (tool brew from homebrew project)
 
