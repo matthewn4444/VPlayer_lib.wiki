@@ -20,6 +20,7 @@ You need the following tools:
 - libtool
 - yasm (for libjpeg turbo x86)
 - nasm (for libjpeg turbo x86)
+- gettext (you need above 0.19.8, so update your version of linux or build it manually)
 
 **Command (Debian/Ubuntu):**
 
